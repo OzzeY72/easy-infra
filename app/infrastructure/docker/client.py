@@ -70,6 +70,15 @@ class DockerClient:
 
         await asyncio.to_thread(_remove)
 
+    async def pull_image(self, image: str) -> None:
+        def _pull() -> None:
+            try:
+                self._client.images.pull(image)
+            except DockerException as e:
+                raise DockerOperationError(str(e)) from e
+
+        await asyncio.to_thread(_pull)
+
     async def get_container_status(self, container_id: str) -> str | None:
         def _status() -> str | None:
             try:

@@ -17,12 +17,7 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 async def register(body: TenantRegister, uow: UnitOfWork = Depends(get_uow)):
     try:
         tenant_id = await create_handle(
-            CreateTenantCommand(
-                slug=body.slug,
-                name=body.name,
-                email=body.email,
-                password=body.password,
-            ),
+            CreateTenantCommand(name=body.name, email=body.email, password=body.password),
             uow,
         )
     except TenantAlreadyExistsError as e:

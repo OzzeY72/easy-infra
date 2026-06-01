@@ -52,11 +52,22 @@ input:focus, select:focus { border-color: #4299e1; }
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-.badge-running  { background: #c6f6d5; color: #276749; }
-.badge-stopped  { background: #fed7d7; color: #9b2c2c; }
-.badge-starting { background: #fefcbf; color: #744210; }
-.badge-failed   { background: #fed7d7; color: #9b2c2c; }
-.badge-pending  { background: #e2e8f0; color: #4a5568; }
+.badge-running           { background: #c6f6d5; color: #276749; }
+.badge-stopped           { background: #e2e8f0; color: #4a5568; }
+.badge-failed            { background: #fed7d7; color: #9b2c2c; }
+.badge-pending           { background: #e2e8f0; color: #4a5568; }
+.badge-queued            { background: #e2e8f0; color: #4a5568; }
+.badge-pulling           { background: #bee3f8; color: #2a69ac; }
+.badge-deploying         { background: #fefcbf; color: #744210; }
+.badge-stop_requested    { background: #fed7d7; color: #9b2c2c; }
+.badge-restart_requested { background: #fefcbf; color: #744210; }
 
 .error-msg { color: #e53e3e; font-size: 13px; margin-top: 6px; }
+
+@keyframes progress-pulse {
+  0%   { transform: translateX(-100%); }
+  50%  { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}

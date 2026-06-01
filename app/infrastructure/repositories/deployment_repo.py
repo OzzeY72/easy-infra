@@ -7,9 +7,12 @@ from app.infrastructure.repositories.base import BaseRepository
 class DeploymentRepository(BaseRepository[Deployment]):
     model = Deployment
 
-    async def get_by_subdomain(self, subdomain: str) -> Deployment | None:
+    async def get_by_slug(self, slug: str) -> Deployment | None:
         result = await self._session.execute(
-            select(Deployment).where(Deployment.subdomain == subdomain)
+            select(Deployment).where(
+                Deployment.slug == slug,
+                Deployment.deleted_at.is_(None),
+            )
         )
         return result.scalar_one_or_none()
 

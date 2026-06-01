@@ -3,20 +3,21 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.v1 import auth, deployments, tenants
+from app.api.v1.deployments import deployment_ws
 from app.domain.exceptions import (
-    AppError,
     DeploymentNotFoundError,
     DockerOperationError,
     InvalidCredentialsError,
+    InvalidDeploymentStateError,
+    SlugAlreadyExistsError,
     TenantAlreadyExistsError,
     TenantNotFoundError,
 )
 
 app = FastAPI(
     title="Site Constructor API",
-    version="1.0.0",
-    description="PaaS platform for automated Docker container deployment with multi-tenant subdomain routing",
-    # prevent 307 redirects on missing trailing slashes — Axios does not re-POST after a redirect
+    version="2.0.0",
+    description="PaaS platform — automated Docker deployment with multi-tenant subdomain routing",
     redirect_slashes=False,
 )
 
@@ -44,6 +45,16 @@ async def deployment_not_found_handler(request: Request, exc: DeploymentNotFound
     return JSONResponse(status_code=404, content={"detail": str(exc)})
 
 
+@app.exception_handler(SlugAlreadyExistsError)
+async def slug_exists_handler(request: Request, exc: SlugAlreadyExistsError):
+    return JSONResponse(status_code=409, content={"detail": str(exc)})
+
+
+@app.exception_handler(InvalidDeploymentStateError)
+async def invalid_state_handler(request: Request, exc: InvalidDeploymentStateError):
+    return JSONResponse(status_code=409, content={"detail": str(exc)})
+
+
 @app.exception_handler(DockerOperationError)
 async def docker_error_handler(request: Request, exc: DockerOperationError):
     return JSONResponse(status_code=502, content={"detail": str(exc)})
@@ -57,6 +68,12 @@ async def invalid_credentials_handler(request: Request, exc: InvalidCredentialsE
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(tenants.router, prefix="/api/v1")
 app.include_router(deployments.router, prefix="/api/v1")
+
+app.add_api_websocket_route(
+    "/api/v1/deployments/{deployment_id}/ws",
+    deployment_ws,
+    name="deployment_ws",
+)
 
 
 @app.get("/health")

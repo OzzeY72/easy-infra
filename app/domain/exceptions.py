@@ -22,9 +22,17 @@ class DeploymentAlreadyExistsError(AppError):
     pass
 
 
+class SlugAlreadyExistsError(AppError):
+    pass
+
+
 class DockerOperationError(AppError):
     pass
 
 
 class InvalidCredentialsError(AppError):
+    pass
+
+
+class InvalidDeploymentStateError(AppError):
     pass

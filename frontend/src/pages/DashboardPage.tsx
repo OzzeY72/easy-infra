@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { listDeployments, Deployment } from "../api/deployments";
 import { getMe, Tenant } from "../api/auth";
+import {
+  Deployment,
+  DeploymentStatus,
+  listDeployments
+} from "../api/deployments";
 import DeploymentCard from "../components/DeploymentCard";
-
-const BASE_DOMAIN = import.meta.env.VITE_BASE_DOMAIN ?? "example.com";
 
 export default function DashboardPage() {
   const [deployments, setDeployments] = useState<Deployment[]>([]);
@@ -12,7 +14,7 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function load() {
+  const load = useCallback(async () => {
     try {
       const [deps, me] = await Promise.all([listDeployments(), getMe()]);
       setDeployments(deps);
@@ -22,9 +24,19 @@ export default function DashboardPage() {
     } finally {
       setLoading(false);
     }
-  }
+  }, []);
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => { load(); }, [load]);
+
+  function handleStatusUpdate(deploymentId: number, status: DeploymentStatus, err?: string) {
+    setDeployments((prev) =>
+      prev.map((d) =>
+        d.id === deploymentId
+          ? { ...d, status, error_message: err ?? d.error_message }
+          : d
+      )
+    );
+  }
 
   if (loading) return <p style={{ color: "#718096" }}>Loading…</p>;
   if (error) return <p className="error-msg">{error}</p>;
@@ -35,9 +47,7 @@ export default function DashboardPage() {
         <div>
           <h1 style={{ fontSize: 24, fontWeight: 700 }}>Deployments</h1>
           {tenant && (
-            <p style={{ fontSize: 13, color: "#718096", marginTop: 2 }}>
-              {tenant.name} · <code>{tenant.slug}.{BASE_DOMAIN}</code>
-            </p>
+            <p style={{ fontSize: 13, color: "#718096", marginTop: 2 }}>{tenant.name}</p>
           )}
         </div>
         <Link to="/new">
@@ -54,7 +64,12 @@ export default function DashboardPage() {
         </div>
       ) : (
         deployments.map((d) => (
-          <DeploymentCard key={d.id} deployment={d} baseDomain={BASE_DOMAIN} onRefresh={load} />
+          <DeploymentCard
+            key={d.id}
+            deployment={d}
+            onStatusUpdate={handleStatusUpdate}
+            onRefresh={load}
+          />
         ))
       )}
     </div>

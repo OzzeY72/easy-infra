@@ -15,14 +15,11 @@ class TenantService:
     def __init__(self, uow: UnitOfWork) -> None:
         self._uow = uow
 
-    async def register(self, slug: str, name: str, email: str, password: str) -> int:
-        if await self._uow.tenants.get_by_slug(slug):
-            raise TenantAlreadyExistsError(f"Slug '{slug}' is already taken")
+    async def register(self, name: str, email: str, password: str) -> int:
         if await self._uow.tenants.get_by_email(email):
             raise TenantAlreadyExistsError(f"Email '{email}' is already registered")
 
         tenant = Tenant(
-            slug=slug,
             name=name,
             email=email,
             hashed_password=hash_password(password),
