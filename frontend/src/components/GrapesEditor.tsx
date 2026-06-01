@@ -1,5 +1,5 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import grapesjs, { Editor } from "grapesjs";
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 // @ts-ignore — no bundled types for the preset plugin
 import grapesjsPresetWebpage from "grapesjs-preset-webpage";
 // @ts-ignore
@@ -10,6 +10,7 @@ export interface GrapesEditorHandle {
   getProjectData: () => object;
   getHtml: () => string;
   getCss: () => string;
+  setContent: (html: string, css: string) => void;
 }
 
 interface Props {
@@ -28,6 +29,12 @@ const GrapesEditor = forwardRef<GrapesEditorHandle, Props>(({ initialData }, ref
     getProjectData: () => editorRef.current?.getProjectData() ?? {},
     getHtml: () => editorRef.current?.getHtml() ?? "",
     getCss: () => editorRef.current?.getCss({ avoidProtected: true }) ?? "",
+    setContent: (html: string, css: string) => {
+      const ed = editorRef.current;
+      if (!ed) return;
+      ed.setComponents(html);
+      ed.setStyle(css);
+    },
   }));
 
   useEffect(() => {

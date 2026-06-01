@@ -10,3 +10,4 @@ python-multipart==0.0.17
 bcrypt==5.0.0
 docker==7.1.0
 httpx==0.28.0
+openai

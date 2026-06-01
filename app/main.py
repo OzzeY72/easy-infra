@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1 import auth, deployments, sites, tenants
+from app.api.v1 import ai, auth, deployments, sites, tenants
 from app.api.v1.deployments import deployment_ws
 from app.domain.exceptions import (
     DeploymentNotFoundError,
@@ -81,6 +81,7 @@ app.include_router(auth.router, prefix="/api/v1")
 app.include_router(tenants.router, prefix="/api/v1")
 app.include_router(deployments.router, prefix="/api/v1")
 app.include_router(sites.router, prefix="/api/v1")
+app.include_router(ai.router, prefix="/api/v1")
 
 app.add_api_websocket_route(
     "/api/v1/deployments/{deployment_id}/ws",
