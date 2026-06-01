@@ -1,6 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.infrastructure.repositories.deployment_repo import DeploymentRepository
+from app.infrastructure.repositories.site_repo import SiteRepository
 from app.infrastructure.repositories.tenant_repo import TenantRepository
 
 
@@ -12,6 +13,7 @@ class UnitOfWork:
         self._session: AsyncSession = self._session_factory()
         self.deployments = DeploymentRepository(self._session)
         self.tenants = TenantRepository(self._session)
+        self.sites = SiteRepository(self._session)
         return self
 
     async def __aexit__(self, exc_type, exc_val, exc_tb) -> None:

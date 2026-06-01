@@ -12,6 +12,7 @@ from app.domain.models.base import BaseModel
 # import models so Alembic can detect them
 import app.domain.models.tenant  # noqa: F401
 import app.domain.models.deployment  # noqa: F401
+import app.domain.models.site  # noqa: F401
 
 config = context.config
 config.set_main_option("sqlalchemy.url", settings.database_url)

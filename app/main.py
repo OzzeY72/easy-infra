@@ -2,13 +2,15 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api.v1 import auth, deployments, tenants
+from app.api.v1 import auth, deployments, sites, tenants
 from app.api.v1.deployments import deployment_ws
 from app.domain.exceptions import (
     DeploymentNotFoundError,
     DockerOperationError,
     InvalidCredentialsError,
     InvalidDeploymentStateError,
+    SiteHasNoContentError,
+    SiteNotFoundError,
     SlugAlreadyExistsError,
     TenantAlreadyExistsError,
     TenantNotFoundError,
@@ -65,9 +67,20 @@ async def invalid_credentials_handler(request: Request, exc: InvalidCredentialsE
     return JSONResponse(status_code=401, content={"detail": str(exc)})
 
 
+@app.exception_handler(SiteNotFoundError)
+async def site_not_found_handler(request: Request, exc: SiteNotFoundError):
+    return JSONResponse(status_code=404, content={"detail": str(exc)})
+
+
+@app.exception_handler(SiteHasNoContentError)
+async def site_no_content_handler(request: Request, exc: SiteHasNoContentError):
+    return JSONResponse(status_code=422, content={"detail": str(exc)})
+
+
 app.include_router(auth.router, prefix="/api/v1")
 app.include_router(tenants.router, prefix="/api/v1")
 app.include_router(deployments.router, prefix="/api/v1")
+app.include_router(sites.router, prefix="/api/v1")
 
 app.add_api_websocket_route(
     "/api/v1/deployments/{deployment_id}/ws",

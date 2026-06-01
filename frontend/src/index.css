@@ -60,6 +60,7 @@ input:focus, select:focus { border-color: #4299e1; }
 .badge-pending           { background: #e2e8f0; color: #4a5568; }
 .badge-queued            { background: #e2e8f0; color: #4a5568; }
 .badge-pulling           { background: #bee3f8; color: #2a69ac; }
+.badge-building          { background: #e9d8fd; color: #553c9a; }
 .badge-deploying         { background: #fefcbf; color: #744210; }
 .badge-stop_requested    { background: #fed7d7; color: #9b2c2c; }
 .badge-restart_requested { background: #fefcbf; color: #744210; }

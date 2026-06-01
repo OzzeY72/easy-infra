@@ -1,4 +1,4 @@
-import { Outlet, Link, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate } from "react-router-dom";
 
 export default function Layout() {
   const navigate = useNavigate();
@@ -24,13 +24,23 @@ export default function Layout() {
         <Link to="/" style={{ fontWeight: 700, fontSize: 18, color: "#fff" }}>
           Site Constructor
         </Link>
-        <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+        <div style={{ display: "flex", gap: 20, alignItems: "center" }}>
+          <Link to="/sites" style={{ color: "#90cdf4", fontSize: 14 }}>
+            My Sites
+          </Link>
           <Link to="/new" style={{ color: "#90cdf4", fontSize: 14 }}>
-            + New Deployment
+            + Deployment
           </Link>
           <button
             onClick={logout}
-            style={{ background: "transparent", color: "#fc8181", border: "1px solid #fc8181", padding: "4px 12px", borderRadius: 6, fontSize: 13 }}
+            style={{
+              background: "transparent",
+              color: "#fc8181",
+              border: "1px solid #fc8181",
+              padding: "4px 12px",
+              borderRadius: 6,
+              fontSize: 13,
+            }}
           >
             Logout
           </button>

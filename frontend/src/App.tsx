@@ -1,9 +1,12 @@
-import { Routes, Route, Navigate } from "react-router-dom";
-import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
-import DashboardPage from "./pages/DashboardPage";
-import NewDeploymentPage from "./pages/NewDeploymentPage";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
+import BuilderPage from "./pages/BuilderPage";
+import DashboardPage from "./pages/DashboardPage";
+import LoginPage from "./pages/LoginPage";
+import NewDeploymentPage from "./pages/NewDeploymentPage";
+import NewSitePage from "./pages/NewSitePage";
+import RegisterPage from "./pages/RegisterPage";
+import SitesPage from "./pages/SitesPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const token = localStorage.getItem("token");
@@ -15,6 +18,16 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+
+      <Route
+        path="/builder/:id"
+        element={
+          <RequireAuth>
+            <BuilderPage />
+          </RequireAuth>
+        }
+      />
+
       <Route
         path="/"
         element={
@@ -25,6 +38,8 @@ export default function App() {
       >
         <Route index element={<DashboardPage />} />
         <Route path="new" element={<NewDeploymentPage />} />
+        <Route path="sites" element={<SitesPage />} />
+        <Route path="sites/new" element={<NewSitePage />} />
       </Route>
     </Routes>
   );

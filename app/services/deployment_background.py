@@ -50,12 +50,14 @@ async def run_deployment(deployment_id: int) -> None:
     await _set_status(deployment_id, DeploymentStatus.QUEUED)
     await asyncio.sleep(0.2)
 
-    await _set_status(deployment_id, DeploymentStatus.PULLING)
-    try:
-        await docker.pull_image(image)
-    except Exception as e:
-        await _set_status(deployment_id, DeploymentStatus.FAILED, error=str(e))
-        return
+    is_local = await docker.image_exists_locally(image)
+    if not is_local:
+        await _set_status(deployment_id, DeploymentStatus.PULLING)
+        try:
+            await docker.pull_image(image)
+        except Exception as e:
+            await _set_status(deployment_id, DeploymentStatus.FAILED, error=str(e))
+            return
 
     await _set_status(deployment_id, DeploymentStatus.DEPLOYING)
     labels = build_traefik_labels(subdomain=subdomain, container_name=container_name)

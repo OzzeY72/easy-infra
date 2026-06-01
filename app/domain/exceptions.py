@@ -36,3 +36,12 @@ class InvalidCredentialsError(AppError):
 
 class InvalidDeploymentStateError(AppError):
     pass
+
+
+class SiteNotFoundError(AppError):
+    pass
+
+
+class SiteHasNoContentError(AppError):
+    """Raised when trying to publish a site that has never been saved."""
+    pass

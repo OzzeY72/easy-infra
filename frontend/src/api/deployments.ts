@@ -4,6 +4,7 @@ export type DeploymentStatus =
   | "PENDING"
   | "QUEUED"
   | "PULLING"
+  | "BUILDING"
   | "DEPLOYING"
   | "RUNNING"
   | "FAILED"
@@ -15,6 +16,7 @@ export const IN_PROGRESS_STATUSES: DeploymentStatus[] = [
   "PENDING",
   "QUEUED",
   "PULLING",
+  "BUILDING",
   "DEPLOYING",
   "RESTART_REQUESTED",
   "STOP_REQUESTED",

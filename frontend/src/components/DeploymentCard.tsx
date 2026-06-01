@@ -13,6 +13,7 @@ const STATUS_LABEL: Record<string, string> = {
   PENDING: "Pending",
   QUEUED: "Queued",
   PULLING: "Pulling image…",
+  BUILDING: "Building image…",
   DEPLOYING: "Deploying…",
   RUNNING: "Running",
   FAILED: "Failed",
