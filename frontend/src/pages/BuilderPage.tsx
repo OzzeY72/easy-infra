@@ -177,7 +177,7 @@ export default function BuilderPage() {
               cursor: "pointer",
             }}
           >
-            ✨ AI Generate
+            AI Generate
           </button>
 
           {saved && <span style={{ color: "#68d391", fontSize: 13 }}>Saved ✓</span>}
